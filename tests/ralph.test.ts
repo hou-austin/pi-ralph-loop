@@ -231,7 +231,7 @@ test("inspectDraftContent validates camelCase aliases instead of ignoring invali
     "---\ncommands: []\nmaxIterations: 0\ntimeout: 60\nguardrails:\n  blockCommands: []\n  protectedFiles: []\n---\nBody\n",
   );
 
-  assert.equal(inspection.error, "Invalid max_iterations: must be between 1 and 50");
+  assert.equal(inspection.error, "Invalid max_iterations: must be a positive safe integer");
 });
 
 test("inspectDraftContent validates stopOnError aliases as booleans", () => {
@@ -294,11 +294,15 @@ test("validateFrontmatter accepts valid input and rejects invalid bounds, names,
   );
   assert.equal(
     validateFrontmatter({ ...defaultFrontmatter(), maxIterations: 0 }),
-    "Invalid max_iterations: must be between 1 and 50",
+    "Invalid max_iterations: must be a positive safe integer",
   );
   assert.equal(
-    validateFrontmatter({ ...defaultFrontmatter(), maxIterations: 51 }),
-    "Invalid max_iterations: must be between 1 and 50",
+    inspectDraftContent("---\nmax_iterations: 51\n---\nBody").error,
+    undefined,
+  );
+  assert.equal(
+    validateFrontmatter({ ...defaultFrontmatter(), maxIterations: Number.MAX_SAFE_INTEGER + 1 }),
+    "Invalid max_iterations: must be a positive safe integer",
   );
   assert.equal(
     validateFrontmatter({ ...defaultFrontmatter(), interIterationDelay: 3 }),
@@ -1201,7 +1205,7 @@ test("validateDraftContent rejects missing and malformed frontmatter", () => {
   assert.equal(validateDraftContent("Task body"), "Missing RALPH frontmatter");
   assert.equal(
     validateDraftContent("---\nmax_iterations: 0\n---\nBody"),
-    "Invalid max_iterations: must be between 1 and 50",
+    "Invalid max_iterations: must be a positive safe integer",
   );
 });
 
@@ -2389,7 +2393,7 @@ test("generated draft starts fail closed when validation no longer passes", asyn
 
   await handler(`--path ${ralphPath}`, ctx);
 
-  assert.deepEqual(notifications, [{ level: "error", message: "Invalid RALPH.md: Invalid max_iterations: must be between 1 and 50" }]);
+  assert.deepEqual(notifications, [{ level: "error", message: "Invalid RALPH.md: Invalid max_iterations: must be a positive safe integer" }]);
 });
 
 test("generateDraft creates metadata-rich analysis and fix drafts", () => {

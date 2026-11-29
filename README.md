@@ -243,7 +243,7 @@ Stop with <promise>DONE</promise> only when all tests pass, AUTH_FIXES.md exists
 |---|---|---|---|
 | `commands` | CommandDef[] | `[]` | Shell commands run each iteration with the same Bash as Pi's bash tool (the `shellPath` setting, otherwise Git Bash on Windows). Every entry requires string `name` and `run`; `command` is not an alias. Names must match `^\w[\w-]*$`. `timeout` is 1–3600s (default 60; must not exceed top-level `timeout`); `acceptance: true` is optional. |
 | `args` | string[] | `[]` | Declared runtime parameters for `--arg name=value` |
-| `max_iterations` | integer | `50` | 1–50 |
+| `max_iterations` | integer | `50` | Positive integer. Values above 50 are allowed. |
 | `inter_iteration_delay` | integer | `0` | Seconds between iterations |
 | `items_per_iteration` | integer | — | Pacing cap for each iteration. Valid values: 1–20 |
 | `reflect_every` | integer | — | Reflection cadence. Valid values: 2–20 |

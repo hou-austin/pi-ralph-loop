@@ -718,8 +718,8 @@ export function validateFrontmatter(fm: Frontmatter): string | null {
   if ((fm.invalidArgEntries?.length ?? 0) > 0) {
     return `Invalid args entry at index ${fm.invalidArgEntries![0]}`;
   }
-  if (!Number.isFinite(fm.maxIterations) || !Number.isInteger(fm.maxIterations) || fm.maxIterations < 1 || fm.maxIterations > 50) {
-    return "Invalid max_iterations: must be between 1 and 50";
+  if (!Number.isSafeInteger(fm.maxIterations) || fm.maxIterations < 1) {
+    return "Invalid max_iterations: must be a positive safe integer";
   }
   if (!Number.isFinite(fm.interIterationDelay) || !Number.isInteger(fm.interIterationDelay) || fm.interIterationDelay < 0) {
     return "Invalid inter_iteration_delay: must be a non-negative integer";
